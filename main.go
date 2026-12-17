@@ -5,6 +5,7 @@
 package main
 
 import (
+	"github.com/cilium/linters/httpserverdefaults"
 	"github.com/cilium/linters/ioreadall"
 	"github.com/cilium/linters/slowg"
 
@@ -14,6 +15,7 @@ import (
 func main() {
 	multichecker.Main(
 		ioreadall.Analyzer,
+		httpserverdefaults.Analyzer,
 		slowg.Analyzer,
 	)
 }

@@ -16,6 +16,22 @@ file which fills up memory leader to a denial of service attack). Users are
 encouraged to use alternative constructs such as making use of
 [io.LimitReader](https://pkg.go.dev/io#LimitReader).
 
+httpserverdefaults
+------------------
+
+`httpserverdefaults` checks keyed `net/http.Server` composite literals for nonzero
+values for `ReadHeaderTimeout`, `WriteTimeout`, `IdleTimeout`, and
+`MaxHeaderBytes`. The analyzer reports all missing or zero settings in one
+diagnostic per literal.
+
+These fields are zero when omitted. A zero `WriteTimeout` disables the write
+timeout. Zero `ReadHeaderTimeout` and `IdleTimeout` fall back to `ReadTimeout`,
+which also defaults to zero, and zero `MaxHeaderBytes` uses
+`DefaultMaxHeaderBytes` (1 MB). See the [Go documentation for
+`http.Server`](https://pkg.go.dev/net/http#Server). Set all four fields
+explicitly to choose timeouts and a header size limit appropriate for the
+server.
+
 slowg
 -----
 
