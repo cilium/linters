@@ -15,6 +15,8 @@ import (
 	"golang.org/x/tools/go/analysis"
 	"golang.org/x/tools/go/analysis/passes/inspect"
 	"golang.org/x/tools/go/ast/inspector"
+
+	"github.com/cilium/linters/analysisutil"
 )
 
 // Analyzer checks that net/http.Server composite literals explicitly set
@@ -28,6 +30,10 @@ var Analyzer = &analysis.Analyzer{
 }
 
 func run(pass *analysis.Pass) (any, error) {
+	if !analysisutil.ImportsPackage(pass.Pkg, "net/http") {
+		return nil, nil // doesn't directly import io package
+	}
+
 	insp, ok := pass.ResultOf[inspect.Analyzer].(*inspector.Inspector)
 	if !ok {
 		return nil, errors.New("require analyzer of type *inspector.Inspector")
